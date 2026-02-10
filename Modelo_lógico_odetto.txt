@@ -4,7 +4,7 @@ CREATE TABLE Student (
     enrollment INTEGER PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
     email VARCHAR(100) UNIQUE,
-    password VARCHAR(255)
+    password VARCHAR(255),
     cpf BIGINT NOT NULL
 );
 

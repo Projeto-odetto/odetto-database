@@ -46,9 +46,9 @@ VALUES (1, 'secretaria@escola.com', 'admin789');
 --- 5. ALUNOS (Exemplos para teste conforme cadastro [cite: 13, 16])
 --- 
 INSERT INTO Student (enrollment, name, email, password, cpf) 
-VALUES (2024001, 'João da Silva', 'joao@email.com', 'senha123' 32245680994);
+VALUES (2024001, 'João da Silva', 'joao@email.com', 'senha123', 32245680994);
 
-INSERT INTO Student (enrollment, name, email, password) 
+INSERT INTO Student (enrollment, name, email, password, cpf) 
 VALUES (2024002, 'Maria Oliveira', 'maria@email.com', 'senha456', 49010703800);
 
 --- 
