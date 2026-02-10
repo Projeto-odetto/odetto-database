@@ -1,0 +1,131 @@
+/* Modelo_lógico_escola_atualizado */
+
+CREATE TABLE Student (
+    enrollment INTEGER PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    email VARCHAR(100) UNIQUE,
+    password VARCHAR(255)
+);
+
+CREATE TABLE Teacher (
+    cpf BIGINT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    username VARCHAR(50) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL,
+    hired_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
+);
+
+CREATE TABLE Admin (
+    ID INTEGER PRIMARY KEY,
+    email VARCHAR(100) NOT NULL UNIQUE,
+    password VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE Subject (
+    ID INTEGER PRIMARY KEY,
+    name VARCHAR(100) NOT NULL UNIQUE
+);
+
+CREATE TABLE Observations (
+    ID INTEGER PRIMARY KEY,
+    enrollment_student INTEGER NOT NULL,
+    cpf_teacher BIGINT NOT NULL,
+    observation TEXT NOT NULL,
+    ID_subject INTEGER NOT NULL
+);
+
+CREATE TABLE Subject_Student (
+    ID INTEGER PRIMARY KEY,
+    enrollment_student INTEGER NOT NULL,
+    ID_subject INTEGER NOT NULL
+);
+
+CREATE TABLE Grades (
+    ID INTEGER PRIMARY KEY,
+    ID_report_card INTEGER NOT NULL,
+    ID_subject INTEGER NOT NULL,
+    grade FLOAT[] NOT NULL
+);
+
+CREATE TABLE Report_Card (
+    ID INTEGER PRIMARY KEY,
+    enrollment_student INTEGER NOT NULL UNIQUE
+);
+
+CREATE TABLE Logs (
+    ID SERIAL PRIMARY KEY,
+    description TEXT NOT NULL,
+    date TIMESTAMP DEFAULT CURRENT_TIMESTAMP NOT NULL
+);
+
+CREATE TABLE Subject_Teacher (
+    ID INTEGER PRIMARY KEY,
+    ID_subject INTEGER NOT NULL,
+    cpf_teacher BIGINT NOT NULL
+);
+
+--- 
+--- Restrições de Chaves Estrangeiras (FKs)
+---
+
+ALTER TABLE Observations ADD CONSTRAINT FK_Observations_Student
+    FOREIGN KEY (enrollment_student) REFERENCES Student (enrollment);
+
+ALTER TABLE Observations ADD CONSTRAINT FK_Observations_Teacher
+    FOREIGN KEY (cpf_teacher) REFERENCES Teacher (cpf);
+
+ALTER TABLE Observations ADD CONSTRAINT FK_Observations_Subject
+    FOREIGN KEY (ID_subject) REFERENCES Subject (ID);
+
+ALTER TABLE Subject_Student ADD CONSTRAINT FK_Subject_Student_Student
+    FOREIGN KEY (enrollment_student) REFERENCES Student (enrollment);
+
+ALTER TABLE Subject_Student ADD CONSTRAINT FK_Subject_Student_Subject
+    FOREIGN KEY (ID_subject) REFERENCES Subject (ID);
+
+ALTER TABLE Grades ADD CONSTRAINT FK_Grades_Subject
+    FOREIGN KEY (ID_subject) REFERENCES Subject (ID);
+
+ALTER TABLE Grades ADD CONSTRAINT FK_Grades_Report_Card
+    FOREIGN KEY (ID_report_card) REFERENCES Report_Card (ID);
+
+ALTER TABLE Report_Card ADD CONSTRAINT FK_Report_Card_Student
+    FOREIGN KEY (enrollment_student) REFERENCES Student (enrollment);
+
+ALTER TABLE Subject_Teacher ADD CONSTRAINT FK_Subject_Teacher_Subject
+    FOREIGN KEY (ID_subject) REFERENCES Subject (ID);
+
+ALTER TABLE Subject_Teacher ADD CONSTRAINT FK_Subject_Teacher_Teacher
+    FOREIGN KEY (cpf_teacher) REFERENCES Teacher (cpf);
+
+---
+--- TRIGGERS DE AUDITORIA (Admin e Teacher)
+---
+
+-- 1. Função que define a lógica do Log
+CREATE OR REPLACE FUNCTION fn_gera_log_auditoria()
+RETURNS TRIGGER AS $$
+BEGIN
+    IF (TG_OP = 'INSERT') THEN
+        INSERT INTO Logs (description)
+        VALUES ('CADASTRO: Novo registro na tabela ' || TG_TABLE_NAME || ' realizado por ' || current_user);
+    ELSIF (TG_OP = 'UPDATE') THEN
+        INSERT INTO Logs (description)
+        VALUES ('ALTERAÇÃO: Registro na tabela ' || TG_TABLE_NAME || ' modificado por ' || current_user);
+    ELSIF (TG_OP = 'DELETE') THEN
+        INSERT INTO Logs (description)
+        VALUES ('EXCLUSÃO: Registro removido da tabela ' || TG_TABLE_NAME || ' por ' || current_user);
+    END IF;
+    RETURN NULL;
+END;
+$$ LANGUAGE plpgsql;
+
+-- 2. Trigger para a tabela Teacher
+CREATE TRIGGER trg_audit_teacher
+AFTER INSERT OR UPDATE OR DELETE ON Teacher
+FOR EACH ROW EXECUTE FUNCTION fn_gera_log_auditoria();
+
+-- 3. Trigger para a tabela Admin
+CREATE TRIGGER trg_audit_admin
+AFTER INSERT OR UPDATE OR DELETE ON Admin
+FOR EACH ROW EXECUTE FUNCTION fn_gera_log_auditoria();
