@@ -1,0 +1,74 @@
+/*Dataload*/
+
+--- 
+--- 1. DISCIPLINAS (Baseado no PDF)
+--- 
+INSERT INTO Subject (ID, name) VALUES (1, 'Matemática');
+INSERT INTO Subject (ID, name) VALUES (2, 'Português');
+INSERT INTO Subject (ID, name) VALUES (3, 'História');
+INSERT INTO Subject (ID, name) VALUES (4, 'Ciências');
+INSERT INTO Subject (ID, name) VALUES (5, 'Informática');
+
+--- 
+--- 2. PROFESSORES (Dados do PDF com CPFs válidos) 
+--- 
+INSERT INTO Teacher (cpf, name, username, password) 
+VALUES (15152535459, 'Ana Souza', 'ana.mat', '123456');
+
+INSERT INTO Teacher (cpf, name, username, password) 
+VALUES (26263646564, 'Carlos Lima', 'carlos.port', '123456');
+
+INSERT INTO Teacher (cpf, name, username, password) 
+VALUES (37374757671, 'Juliana Rocha', 'juliana.hist', '123456');
+
+INSERT INTO Teacher (cpf, name, username, password) 
+VALUES (48485868782, 'Marcos Pereira', 'marcos.cien', '123456');
+
+INSERT INTO Teacher (cpf, name, username, password) 
+VALUES (59596979893, 'Diogo Nascimento', 'diogo.info', '123456');
+
+--- 
+--- 3. VÍNCULO: PROFESSOR x DISCIPLINA [cite: 8, 9]
+--- 
+INSERT INTO Subject_Teacher (ID, ID_subject, cpf_teacher) VALUES (1, 1, 15152535459); -- Ana em Matemática
+INSERT INTO Subject_Teacher (ID, ID_subject, cpf_teacher) VALUES (2, 2, 26263646564); -- Carlos em Português
+INSERT INTO Subject_Teacher (ID, ID_subject, cpf_teacher) VALUES (3, 3, 37374757671); -- Juliana em História
+INSERT INTO Subject_Teacher (ID, ID_subject, cpf_teacher) VALUES (4, 4, 48485868782); -- Marcos em Ciências
+INSERT INTO Subject_Teacher (ID, ID_subject, cpf_teacher) VALUES (5, 5, 59596979893); -- Diogo em Informática
+
+--- 
+--- 4. ADMINS
+--- 
+INSERT INTO Admin (ID, email, password) 
+VALUES (1, 'secretaria@escola.com', 'admin789');
+
+--- 
+--- 5. ALUNOS (Exemplos para teste conforme cadastro [cite: 13, 16])
+--- 
+INSERT INTO Student (enrollment, name, email, password) 
+VALUES (2024001, 'João da Silva', 'joao@email.com', 'senha123');
+
+INSERT INTO Student (enrollment, name, email, password) 
+VALUES (2024002, 'Maria Oliveira', 'maria@email.com', 'senha456');
+
+--- 
+--- 6. BOLETIM E NOTAS (Regra de pelo menos 2 notas [cite: 48, 49, 51])
+--- 
+-- Criando boletim para o João
+INSERT INTO Report_Card (ID, enrollment_student) VALUES (1, 2024001);
+
+-- Inserindo array de notas [Nota 1, Nota 2] para João em Matemática
+INSERT INTO Grades (ID, ID_report_card, ID_subject, grade) 
+VALUES (1, 1, 1, ARRAY[8.5, 7.0]);
+
+--- 
+--- 7. VÍNCULO: ALUNO x DISCIPLINA (Matrícula nas turmas)
+--- 
+INSERT INTO Subject_Student (ID, enrollment_student, ID_subject) VALUES (1, 2024001, 1);
+INSERT INTO Subject_Student (ID, enrollment_student, ID_subject) VALUES (2, 2024001, 2);
+
+--- 
+--- 8. OBSERVAÇÕES (Exemplo de envio [cite: 28, 35])
+--- 
+INSERT INTO Observations (ID, enrollment_student, cpf_teacher, observation, ID_subject) 
+VALUES (1, 2024001, 15152535459, 'Aluno muito participativo nas aulas de álgebra.', 1);
