@@ -28,7 +28,7 @@ INSERT INTO Teacher (cpf, name, username, password)
 VALUES (59596979893, 'Diogo Nascimento', 'diogo.info', '123456');
 
 --- 
---- 3. VÍNCULO: PROFESSOR x DISCIPLINA [cite: 8, 9]
+--- 3. VÍNCULO: PROFESSOR x DISCIPLINA
 --- 
 INSERT INTO Subject_Teacher (ID, ID_subject, cpf_teacher) VALUES (1, 1, 15152535459); -- Ana em Matemática
 INSERT INTO Subject_Teacher (ID, ID_subject, cpf_teacher) VALUES (2, 2, 26263646564); -- Carlos em Português
@@ -45,11 +45,11 @@ VALUES (1, 'secretaria@escola.com', 'admin789');
 --- 
 --- 5. ALUNOS (Exemplos para teste conforme cadastro [cite: 13, 16])
 --- 
-INSERT INTO Student (enrollment, name, email, password) 
-VALUES (2024001, 'João da Silva', 'joao@email.com', 'senha123');
+INSERT INTO Student (enrollment, name, email, password, cpf) 
+VALUES (2024001, 'João da Silva', 'joao@email.com', 'senha123' 32245680994);
 
 INSERT INTO Student (enrollment, name, email, password) 
-VALUES (2024002, 'Maria Oliveira', 'maria@email.com', 'senha456');
+VALUES (2024002, 'Maria Oliveira', 'maria@email.com', 'senha456', 49010703800);
 
 --- 
 --- 6. BOLETIM E NOTAS (Regra de pelo menos 2 notas [cite: 48, 49, 51])
