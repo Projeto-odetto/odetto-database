@@ -132,7 +132,7 @@ Toda Pull Request deve ser **aprovada por pelo menos um membro da organização*
 Após a aprovação de um revisor:
 
 1. Realize o merge da PR no branch principal
-2. A branch será deletada automaticamente
+2. A branch deve ser deletada
 3. Proceda para a criação de uma release
 
 ---
