@@ -2,7 +2,7 @@
 
 CREATE TABLE Student (
     enrollment INTEGER PRIMARY KEY,
-    name VARCHAR(100) NOT NULL,
+    name VARCHAR(100),
     email VARCHAR(100) UNIQUE,
     password VARCHAR(255),
     cpf BIGINT NOT NULL
@@ -17,18 +17,18 @@ CREATE TABLE Teacher (
 );
 
 CREATE TABLE Admin (
-    ID INTEGER PRIMARY KEY,
+    ID SERIAL PRIMARY KEY,
     email VARCHAR(100) NOT NULL UNIQUE,
     password VARCHAR(255) NOT NULL
 );
 
 CREATE TABLE Subject (
-    ID INTEGER PRIMARY KEY,
+    ID SERIAL PRIMARY KEY,
     name VARCHAR(100) NOT NULL UNIQUE
 );
 
 CREATE TABLE Observations (
-    ID INTEGER PRIMARY KEY,
+    ID SERIAL PRIMARY KEY,
     enrollment_student INTEGER NOT NULL,
     cpf_teacher BIGINT NOT NULL,
     observation TEXT NOT NULL,
@@ -36,20 +36,20 @@ CREATE TABLE Observations (
 );
 
 CREATE TABLE Subject_Student (
-    ID INTEGER PRIMARY KEY,
+    ID SERIAL PRIMARY KEY,
     enrollment_student INTEGER NOT NULL,
     ID_subject INTEGER NOT NULL
 );
 
 CREATE TABLE Grades (
-    ID INTEGER PRIMARY KEY,
+    ID SERIAL PRIMARY KEY,
     ID_report_card INTEGER NOT NULL,
     ID_subject INTEGER NOT NULL,
     grade FLOAT[] NOT NULL
 );
 
 CREATE TABLE Report_Card (
-    ID INTEGER PRIMARY KEY,
+    ID SERIAL PRIMARY KEY,
     enrollment_student INTEGER NOT NULL UNIQUE
 );
 
@@ -60,7 +60,7 @@ CREATE TABLE Logs (
 );
 
 CREATE TABLE Subject_Teacher (
-    ID INTEGER PRIMARY KEY,
+    ID SERIAL PRIMARY KEY,
     ID_subject INTEGER NOT NULL,
     cpf_teacher BIGINT NOT NULL
 );
